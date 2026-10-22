@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
+#include <time.h>
 
 game_world pw_world;
 int pw_selected_block = BLOCK_GRASS;
@@ -104,8 +105,11 @@ void game_init (void) {
     player_init();
     pw_block_type_count = block_type_count ();
 
-    world_init (&pw_world, 42);
+    int world_seed = (int)time(NULL);
+    world_init (&pw_world, world_seed);
     world_generate_terrain (&pw_world);
+
+    printf ("[GAME] World seed: %d\n", world_seed);
 
     block_render_init ();
 

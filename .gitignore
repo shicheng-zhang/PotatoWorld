@@ -1,5 +1,6 @@
-src/build/
-src/engine
-tests/test_standalone
+build/
+*.so
+*.dll
 *.o
 *.d
+plugins/
